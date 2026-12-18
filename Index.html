@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>InstaYT - Free Video Downloader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;text-align:center;background:#0f0f0f;color:white;padding:20px}
+.box{background:#1e1e1e;padding:25px;border-radius:15px;max-width:450px;margin:auto}
+input{width:90%;padding:12px;border-radius:8px;border:none;margin:10px 0}
+button{background:#ff0050;color:white;padding:12px 25px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;width:95%}
+a{color:#00ff88;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>InstaYT 🔥</h1>
+<p>Instagram & YouTube Video Downloader</p>
+<div class="box">
+<input id="url" placeholder="Video link yaha paste karo...">
+<button onclick="getVideo()">Get Video</button>
+<div id="result" style="margin-top:20px"></div>
+</div>
+<script>
+async function getVideo(){
+let url=document.getElementById('url').value;
+let res=await fetch('/download?url='+encodeURIComponent(url));
+let data=await res.json();
+if(data.error){document.getElementById('result').innerHTML=data.error}
+else{document.getElementById('result').innerHTML=`<h3>${data.title}</h3><img src="${data.thumbnail}" width="100%"><br><br><a href="${data.video_url}" target="_blank"><button>Download Video</button></a>`}
+}
+</script>
+</body>
+</html>
